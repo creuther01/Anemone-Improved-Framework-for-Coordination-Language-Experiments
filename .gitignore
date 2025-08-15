@@ -1,0 +1,10 @@
+**/_global/streams/
+**/global/streams/
+**/cache/
+**/target/
+**/.metals/
+**/.vscode/
+**/target/
+**/assembly/
+*.class
+*.jar
