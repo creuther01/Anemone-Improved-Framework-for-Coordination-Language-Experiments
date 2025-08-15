@@ -5,13 +5,17 @@ lazy val commonSettings = Seq(
   scalaVersion := "2.12.8"
 )
 
-/* libraryDependencies ++= Seq(
-     "org.scala-lang" % "scala-swing" % "2.11.0-M7",
-     "org.scala-lang.modules" %% "scala-parser-combinators" % "1.0.7"
-)
-*/
-
 libraryDependencies ++= Seq(
+  // Parser combinators
+  "org.scala-lang.modules" %% "scala-parser-combinators" % "1.1.2",
+
+  // Scala Swing
+  "org.scala-lang.modules" %% "scala-swing" % "2.1.1",
+
+  // Processing core
+  "org.processing" % "core" % "3.3.7",
+
+  // ScalaTest
   "org.scalatest" %% "scalatest" % "3.2.17" % Test
 )
 
@@ -19,13 +23,11 @@ libraryDependencies ++= Seq(
 lazy val abData = (project in file("ab_data"))
   .settings(
     commonSettings,
-    // other settings
   )
 
 lazy val abParser = (project in file("ab_parser"))
   .settings(
     commonSettings,
-    // other settings
   )
   .dependsOn(abData % "test->test;compile->compile" )
 
@@ -33,7 +35,6 @@ lazy val abParser = (project in file("ab_parser"))
 lazy val abBlackboard = (project in file("ab_blackboard"))
   .settings(
     commonSettings,
-    // other settings
   )
   .dependsOn(abData % "test->test;compile->compile",
              abParser % "test->test;compile->compile" )
@@ -42,7 +43,6 @@ lazy val abBlackboard = (project in file("ab_blackboard"))
 lazy val abScene = (project in file("ab_scene"))
   .settings(
     commonSettings,
-    // other settings
   )
   .dependsOn(abData % "test->test;compile->compile" )
 
@@ -50,7 +50,6 @@ lazy val abScene = (project in file("ab_scene"))
 lazy val abSimulators = (project in file("ab_simulators"))
   .settings(
     commonSettings,
-    // other settings
   )
   .dependsOn(abData % "test->test;compile->compile",
              abBlackboard % "test->test;compile->compile",
@@ -59,7 +58,6 @@ lazy val abSimulators = (project in file("ab_simulators"))
 lazy val abWindowAgents = (project in file("ab_window_agents"))
   .settings(
     commonSettings,
-    // other settings
   )
   .dependsOn(abData % "test->test;compile->compile",
 	     abParser % "test->test;compile->compile",
